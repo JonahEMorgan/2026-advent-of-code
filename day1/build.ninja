@@ -1,0 +1,41 @@
+# this file was generated from a makefile by shinobi
+build __shin_always_build__: phony
+
+build all: phony __shin_always_build__ main
+
+rule r1
+  command = clang  -o main main.o common.o -lBlocksRuntime
+  generator = 1
+
+build main: r1 main.o common.o
+  description = build main
+
+rule r2
+  command = clang -Wall -Wextra -I.. -fblocks -g -c main.c -o main.o
+  generator = 1
+
+build main.o: r2 main.c
+  description = build main.o
+
+rule r3
+  command = clang -Wall -Wextra -I.. -fblocks -g -c ../common.c -o common.o
+  generator = 1
+
+build common.o: r3 ../common.c
+  description = build common.o
+
+rule r4
+  command = ./main
+  generator = 1
+
+build run: r4 __shin_always_build__ main
+  description = build run
+
+rule r5
+  command = rm -f main.o common.o main
+  generator = 1
+
+build clean: r5 __shin_always_build__
+  description = build clean
+
+default all
